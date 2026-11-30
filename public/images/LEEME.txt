@@ -1,0 +1,12 @@
+Coloca aquí las fotografías reales de Sweet Fígaro con estos nombres:
+
+  hero.jpg     -> imagen principal (sección de inicio)
+  local.jpg    -> foto del local (sección Nosotros)
+  postres.jpg  -> foto de postres (sección Nosotros)
+  cafe.jpg     -> foto de café/bebidas (sección Horarios)
+
+Ojo: en Windows activa "Extensiones de nombre de archivo" en el Explorador
+para comprobar que no queden con doble extensión (hero.jpg.jpeg).
+Con `npm run dev` en marcha, el servidor se reinicia solo y la página las usa
+automáticamente en lugar de las imágenes temporales.
+Para cambiar nombres o textos alternativos edita src/data/images.js.
