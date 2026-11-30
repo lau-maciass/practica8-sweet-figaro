@@ -1,0 +1,169 @@
+.about__grid {
+  display: grid;
+  grid-template-columns: 1fr 1.1fr;
+  align-items: center;
+  gap: 80px;
+}
+
+.about__media {
+  position: relative;
+  padding: 0 60px 70px 0;
+}
+
+.about__img--main {
+  aspect-ratio: 4 / 5;
+  border-radius: 32px;
+  box-shadow: var(--shadow-lg);
+}
+
+.about__img--detail {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 48%;
+  aspect-ratio: 1;
+  border-radius: 28px;
+  border: 8px solid var(--paper);
+  box-shadow: var(--shadow-md);
+}
+
+.about__stamp {
+  position: absolute;
+  top: 28px;
+  right: 18px;
+  display: grid;
+  place-items: center;
+  align-content: center;
+  width: 112px;
+  height: 112px;
+  border-radius: 50%;
+  background: var(--rose);
+  color: var(--white);
+  text-align: center;
+  line-height: 1.05;
+  transform: rotate(10deg);
+  box-shadow: var(--shadow-md);
+  animation: float 6s ease-in-out infinite;
+}
+
+.about__stamp span {
+  font-size: 0.72rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.about__stamp strong {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 1.15rem;
+}
+
+.about__text {
+  font-size: 1.07rem;
+  color: var(--mocha);
+}
+
+.about__highlights {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin: 34px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.about__highlight {
+  display: flex;
+  gap: 14px;
+  padding: 18px;
+  border-radius: 20px;
+  background: var(--white);
+  border: 1px solid var(--line);
+  transition: transform 0.3s var(--ease-out), box-shadow 0.3s ease;
+}
+
+.about__highlight:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-sm);
+}
+
+.about__highlight h3 {
+  margin: 0 0 4px;
+  font-family: var(--font-body);
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.about__highlight p {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--mocha-soft);
+}
+
+.about__icon {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 14px;
+}
+
+.about__icon--fresh { background: #fbe7d3; color: var(--caramel-deep); }
+.about__icon--cozy { background: var(--rose-soft); color: var(--rose-deep); }
+.about__icon--photo { background: #e4ece2; color: #557055; }
+.about__icon--pride {
+  background: linear-gradient(135deg, #f9d5d3, #fbe8c8, #d9ecd5, #d3e2f6, #e5d7f3);
+  color: var(--espresso);
+}
+
+@media (max-width: 960px) {
+  .about__grid {
+    grid-template-columns: 1fr;
+    gap: 56px;
+  }
+
+  .about__media {
+    max-width: 520px;
+    margin: 0 auto;
+    width: 100%;
+  }
+}
+
+@media (max-width: 560px) {
+  .about__media {
+    padding: 0 30px 50px 0;
+  }
+
+  .about__stamp {
+    width: 90px;
+    height: 90px;
+  }
+
+  .about__highlights {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Foto real del local (horizontal) y detalle de postres (vertical) */
+.about__img--main.smart-image--fit {
+  margin-top: 40px;
+}
+
+.about__img--detail.smart-image--fit {
+  width: 40%;
+}
+
+.about__media:has(.smart-image--fit) {
+  padding-bottom: 150px;
+}
+
+.about__media:has(.smart-image--fit) .about__stamp {
+  top: -6px;
+}
+
+@media (max-width: 560px) {
+  .about__media:has(.smart-image--fit) {
+    padding-bottom: 110px;
+  }
+}

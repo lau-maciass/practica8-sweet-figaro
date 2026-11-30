@@ -1,0 +1,125 @@
+.schedule {
+  position: relative;
+  background: var(--espresso);
+  color: var(--cream);
+  overflow: hidden;
+}
+
+.schedule::before {
+  content: '';
+  position: absolute;
+  width: 600px;
+  height: 600px;
+  right: -200px;
+  top: -260px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(229, 154, 140, 0.25), transparent 65%);
+}
+
+.schedule__grid {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1.15fr;
+  gap: 72px;
+  align-items: center;
+}
+
+.schedule__image {
+  margin-top: 12px;
+  aspect-ratio: 16 / 10;
+  border-radius: 28px;
+  box-shadow: 0 30px 60px -30px rgba(0, 0, 0, 0.6);
+}
+
+.schedule__list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.schedule__row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 18px 24px;
+  border-radius: 18px;
+  background: rgba(251, 246, 239, 0.06);
+  border: 1px solid rgba(251, 246, 239, 0.1);
+  transition: background-color 0.25s ease, transform 0.25s var(--ease-out);
+}
+
+.schedule__row:hover {
+  background: rgba(251, 246, 239, 0.1);
+  transform: translateX(4px);
+}
+
+.schedule__day {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-weight: 600;
+}
+
+.schedule__day svg {
+  color: var(--latte);
+}
+
+.schedule__hours {
+  font-variant-numeric: tabular-nums;
+  color: rgba(251, 246, 239, 0.85);
+  text-align: right;
+}
+
+.schedule__row.is-closed .schedule__day,
+.schedule__row.is-closed .schedule__hours {
+  color: rgba(251, 246, 239, 0.45);
+}
+
+.schedule__row.is-today {
+  background: var(--cream);
+  border-color: var(--cream);
+  color: var(--espresso);
+}
+
+.schedule__row.is-today .schedule__hours,
+.schedule__row.is-today .schedule__day {
+  color: var(--espresso);
+}
+
+.schedule__row.is-today .schedule__day svg {
+  color: var(--rose-deep);
+}
+
+.schedule__today {
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--rose);
+  color: var(--white);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+@media (max-width: 900px) {
+  .schedule__grid {
+    grid-template-columns: 1fr;
+    gap: 44px;
+  }
+}
+
+@media (max-width: 480px) {
+  .schedule__row {
+    padding: 16px 18px;
+    font-size: 0.95rem;
+  }
+}
+
+/* Foto real vertical: ancho limitado para no estirar la sección */
+.schedule__image.smart-image--fit {
+  width: min(100%, 340px);
+}

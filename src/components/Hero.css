@@ -1,0 +1,222 @@
+.hero {
+  position: relative;
+  overflow: hidden;
+  padding: 150px 0 110px;
+  background:
+    radial-gradient(circle at 12% 18%, rgba(247, 220, 212, 0.9), transparent 42%),
+    linear-gradient(180deg, var(--cream) 0%, var(--paper) 100%);
+}
+
+.hero__blob {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(4px);
+  pointer-events: none;
+}
+
+.hero__blob--one {
+  width: 520px;
+  height: 520px;
+  right: -160px;
+  top: -140px;
+  background: radial-gradient(circle, rgba(208, 140, 74, 0.22), transparent 65%);
+}
+
+.hero__blob--two {
+  width: 360px;
+  height: 360px;
+  left: -140px;
+  bottom: -160px;
+  background: radial-gradient(circle, rgba(157, 180, 154, 0.25), transparent 65%);
+}
+
+.hero__grid {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1.05fr 1fr;
+  align-items: center;
+  gap: 64px;
+}
+
+.hero__eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  border-radius: 999px;
+  background: var(--white);
+  border: 1px solid var(--line);
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--rose-deep);
+  animation: fade-up 0.8s var(--ease-out) both;
+}
+
+.hero h1 {
+  margin: 22px 0 18px;
+  font-size: clamp(3.2rem, 8vw, 6.2rem);
+  line-height: 0.95;
+  letter-spacing: -0.035em;
+  animation: fade-up 0.8s 0.1s var(--ease-out) both;
+}
+
+.hero h1 em {
+  font-style: italic;
+  font-weight: 500;
+  color: var(--rose-deep);
+}
+
+.hero__lead {
+  max-width: 34rem;
+  font-size: 1.15rem;
+  color: var(--mocha);
+  animation: fade-up 0.8s 0.2s var(--ease-out) both;
+}
+
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 34px;
+  animation: fade-up 0.8s 0.3s var(--ease-out) both;
+}
+
+.hero__facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 26px;
+  margin: 40px 0 0;
+  padding: 24px 0 0;
+  border-top: 1px dashed var(--line-strong);
+  list-style: none;
+  font-size: 0.93rem;
+  color: var(--mocha);
+  animation: fade-up 0.8s 0.4s var(--ease-out) both;
+}
+
+.hero__facts li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.hero__facts strong {
+  color: var(--espresso);
+}
+
+.hero__star {
+  color: var(--caramel);
+  fill: var(--caramel);
+}
+
+.hero__visual {
+  position: relative;
+  animation: fade-in 1s 0.2s var(--ease-out) both;
+}
+
+.hero__image {
+  aspect-ratio: 4 / 5;
+  border-radius: 220px 220px 32px 32px;
+  box-shadow: var(--shadow-lg);
+}
+
+.hero__card {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 18px;
+  border-radius: 20px;
+  background: var(--white);
+  box-shadow: var(--shadow-md);
+  color: var(--espresso);
+}
+
+.hero__card--phone {
+  left: -34px;
+  bottom: 70px;
+  transition: transform 0.3s var(--ease-bounce);
+  animation: float 6s ease-in-out infinite;
+}
+
+.hero__card--phone:hover {
+  transform: translateY(-4px) scale(1.03);
+}
+
+.hero__card small {
+  display: block;
+  font-size: 0.75rem;
+  color: var(--mocha-soft);
+}
+
+.hero__card strong {
+  font-size: 1.02rem;
+}
+
+.hero__card-icon {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  background: var(--rose-soft);
+  color: var(--rose-deep);
+}
+
+.hero__card--tag {
+  top: 46px;
+  right: -20px;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 1.05rem;
+  background: var(--espresso);
+  color: var(--cream);
+  animation: float 7s 1s ease-in-out infinite;
+}
+
+@media (max-width: 960px) {
+  .hero {
+    padding: 120px 0 80px;
+  }
+
+  .hero__grid {
+    grid-template-columns: 1fr;
+    gap: 56px;
+  }
+
+  .hero__visual {
+    max-width: 460px;
+    width: 100%;
+    margin: 0 auto;
+  }
+}
+
+@media (max-width: 560px) {
+  .hero__card--phone {
+    left: 10px;
+    bottom: 24px;
+  }
+
+  .hero__card--tag {
+    right: 10px;
+    top: 24px;
+    font-size: 0.92rem;
+  }
+
+  .hero__actions .btn {
+    flex: 1 1 100%;
+    justify-content: center;
+  }
+}
+
+/* Foto real: se muestra completa con su proporción, con ancho limitado */
+.hero__visual {
+  width: 100%;
+  max-width: 420px;
+  justify-self: center;
+}
+
+.hero__image.smart-image--fit {
+  border-radius: 200px 200px 32px 32px;
+}
